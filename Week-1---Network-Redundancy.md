@@ -101,8 +101,7 @@ Network Adapter: SEC440-01-LAN
 * systemctl status httpd
 * firewall-cmd ––permanent ––add-port=80/tcp
 * firewall-cmd ––reload
-* nano /var/www/html/index.html
-** "Welcome to SEC-440-01 ... Web01-ben"
+* nano /var/www/html/index.html | "Welcome to SEC-440-01 ... Web01-ben"
 
 ### Set up SSH
 * yum –y install openssh-server openssh-clients
@@ -111,6 +110,4 @@ Network Adapter: SEC440-01-LAN
 * systemctl status sshd
 * firewall-cmd ––permanent ––add-port=22/tcp
 * firewall-cmd ––reload
-* nano /etc/ssh/sshd_config
-** PermitRootLogin _no_
-** 
+* nano /etc/ssh/sshd_config | PermitRootLogin _no_
