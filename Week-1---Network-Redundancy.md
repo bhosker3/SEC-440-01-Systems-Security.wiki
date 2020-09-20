@@ -1,31 +1,47 @@
-## VyOS Configuration
+# VyOS 1 & 2 Configuration
 
 ### vSphere Client Configuration
 Network Adapter: SEC440-01-LAN | SEC440-01-WAN
 
+### Set up Static Route
+* set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+### Set up Interfaces
+* set interfaces ethernet eth0 address 10.0.17.12/24
+* set interfaces ethernet description "WAN" 
+* set interfaces ethernet eth1 address 10.0.5.2/24
+* set interfaces ethernet description "LAN"
+* set interfaces ethernet eth2 address 10.0.6.2/24
+* set interfaces ethernet description "OPT" 
+
+### Set up VRRP Group - Langroup2 
+* set high-availability vrrp group langroup2 vrid 10 
+* set high-availability vrrp group langroup2 eth1
+* set high-availability vrrp group langroup2 no-preempt 
+* set high-availability vrrp group langroup2 priority 200
+* set high-availability vrrp group langroup2 virtual-address 10.0.5.1/24
+* commit
+* save
+* (Optgroup2 configuration: "20" | "eth2" | "no-preempt" | "200" | "10.0.6.1/24")
+* (Wangroup2 configuration: "152" | "eth0" | "no-preempt" | "200" | "10.0.17.72/24")
+
 ### Set up Network Address Translation
-* configure 
-* set nat source rule 10 description “NAT FROM DMZ to WAN” 
+* set nat source rule 10 description “NAT FROM LAN to WAN” 
 * set nat source rule 10 outbound-interface eth0 
 * set nat source rule 10 source address 10.0.5.0/24 
+* set nat source rule 10 translation address masquerade 
+* set nat source rule 10 description “NAT FROM OPT to WAN” 
+* set nat source rule 10 outbound-interface eth0 
+* set nat source rule 10 source address 10.0.6.0/24 
 * set nat source rule 10 translation address masquerade 
 * commit 
 * save 
 
-### Set up DNS
-* set service dns forwarding listen-address 10.0.5.1 
+### Set up DNS (VyOS1: x=2) (VyOS2: x=3)
+* set service dns forwarding listen-address 10.0.5.x 
 * set service dns forwarding allow from 10.0.5.0/24 
-* set service dns forwarding listen-address 10.0.17.72 
-* set service dns forwarding allow from 10.0.17.0/24 
-* 
-* commit
-* save
-
-### Set up HTTP Port Forwarding
-* set nat destination rule 10 destination port 80
-* set nat destination rule 10 inbound-interface eth0
-* set nat destination rule 10 protocol tcp
-* set nat destination rule 10 translation address 10.0.5.100
+* set service dns forwarding listen-address 10.0.6.x 
+* set service dns forwarding allow from 10.0.6.0/24 
+* set service dns forwarding system 
 * commit
 * save
 
@@ -37,7 +53,41 @@ Network Adapter: SEC440-01-LAN | SEC440-01-WAN
 * commit
 * save
 
-## Web01 Configuration
+### Set up HTTP Port Forwarding
+* set nat destination rule 16 destination port 80
+* set nat destination rule 16 inbound-interface eth0
+* set nat destination rule 16 protocol tcp
+* set nat destination rule 16 translation address 10.0.5.100
+* commit
+* save
+
+# Ubuntu-Lan Configuration
+### vSphere Client Configuration
+Network Adapter: SEC440-01-LAN
+
+### Network Configurations
+* Hostname: ubuntu-lan
+* IP Address: 10.0.5.6/24
+* Gateway: 10.0.5.1
+* DNS Servers: 10.0.5.1 | 10.0.5.2 | 10.0.5.3
+
+# Ubuntu-Wan Configuration
+### vSphere Client Configuration
+Network Adapter: SEC440-01-WAN
+
+### Network Configurations
+* Hostname: ubuntu-wan
+* IP Address: 10.0.17.32/24
+* Gateway: 10.0.17.2
+* DNS Servers: 10.0.17.2
+
+# Web01 Configuration
 
 ### vSphere Client Configuration
 Network Adapter: SEC440-01-LAN
+
+### Network Configurations
+* Hostname: web01-benjamin.hosker
+* IP Address: 10.0.5.100/24
+* Gateway: 10.0.5.1
+* DNS Servers: 10.0.5.1
