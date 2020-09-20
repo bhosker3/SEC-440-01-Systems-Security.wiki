@@ -1,4 +1,6 @@
-# VyOS 1 & 2 Configuration
+# System Configurations
+
+## VyOS 1 & 2 Configuration
 
 ### vSphere Client Configuration
 Network Adapter: SEC440-01-LAN | SEC440-01-WAN
@@ -7,11 +9,11 @@ Network Adapter: SEC440-01-LAN | SEC440-01-WAN
 * set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
 ### Set up Interfaces
 * set interfaces ethernet eth0 address 10.0.17.12/24
-* set interfaces ethernet description "WAN" 
+* set interfaces ethernet eth0 description "WAN" 
 * set interfaces ethernet eth1 address 10.0.5.2/24
-* set interfaces ethernet description "LAN"
+* set interfaces ethernet eth1 description "LAN"
 * set interfaces ethernet eth2 address 10.0.6.2/24
-* set interfaces ethernet description "OPT" 
+* set interfaces ethernet eth2 description "OPT" 
 
 ### Set up VRRP Group - Langroup2 
 * set high-availability vrrp group langroup2 vrid 10 
@@ -90,4 +92,25 @@ Network Adapter: SEC440-01-LAN
 * Hostname: web01-benjamin.hosker
 * IP Address: 10.0.5.100/24
 * Gateway: 10.0.5.1
-* DNS Servers: 10.0.5.1
+* DNS Servers: 10.0.5.1 | 10.0.5.2 | 10.0.5.3
+
+### Set up Web Server
+* yum install httpd
+* systemctl start httpd
+* systemctl enable httpd
+* systemctl status httpd
+* firewall-cmd ––permanent ––add-port=80/tcp
+* firewall-cmd ––reload
+* nano /var/www/html/index.html
+** "Welcome to SEC-440-01 ... Web01-ben"
+
+### Set up SSH
+* yum –y install openssh-server openssh-clients
+* systemctl start sshd
+* systemctl enable sshd
+* systemctl status sshd
+* firewall-cmd ––permanent ––add-port=22/tcp
+* firewall-cmd ––reload
+* nano /etc/ssh/sshd_config
+** PermitRootLogin _no_
+** 
