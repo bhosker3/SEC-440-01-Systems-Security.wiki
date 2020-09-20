@@ -17,6 +17,7 @@ Network Adapter: SEC440-01-LAN | SEC440-01-WAN
 * set service dns forwarding allow from 10.0.5.0/24 
 * set service dns forwarding listen-address 10.0.17.72 
 * set service dns forwarding allow from 10.0.17.0/24 
+* 
 * commit
 * save
 
