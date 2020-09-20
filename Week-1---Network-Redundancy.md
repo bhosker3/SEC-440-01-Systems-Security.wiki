@@ -63,7 +63,7 @@ Network Adapter: SEC440-01-LAN | SEC440-01-WAN
 * commit
 * save
 
-# Ubuntu-Lan Configuration
+## Ubuntu-Lan Configuration
 ### vSphere Client Configuration
 Network Adapter: SEC440-01-LAN
 
@@ -73,7 +73,7 @@ Network Adapter: SEC440-01-LAN
 * Gateway: 10.0.5.1
 * DNS Servers: 10.0.5.1 | 10.0.5.2 | 10.0.5.3
 
-# Ubuntu-Wan Configuration
+## Ubuntu-Wan Configuration
 ### vSphere Client Configuration
 Network Adapter: SEC440-01-WAN
 
@@ -83,7 +83,7 @@ Network Adapter: SEC440-01-WAN
 * Gateway: 10.0.17.2
 * DNS Servers: 10.0.17.2
 
-# Web01 Configuration
+## Web01 Configuration
 
 ### vSphere Client Configuration
 Network Adapter: SEC440-01-LAN
@@ -111,3 +111,16 @@ Network Adapter: SEC440-01-LAN
 * firewall-cmd ––permanent ––add-port=22/tcp
 * firewall-cmd ––reload
 * nano /etc/ssh/sshd_config | PermitRootLogin _no_
+
+# Test Plan
+| Test | Description | Command |
+| ---- | ----------- | ------- |
+| 1 | From ubuntu-wan, curl vyos1 eth0 to see if HTTP port forwarding works | curl HTTP://10.0.17.12 |
+| 2 | From ubuntu-wan, curl vyos2 eth0 to see if it fails since vyos1 is active | curl HTTP://10.0.17.52 |
+| 3 | From ubuntu-wan, curl vrrp eth0 for LAN to see if it vrrp is functioning | curl HTTP://10.0.17.72 |
+| 4 | View arp table on ubuntu-wan to see vrrp point to active vyos server | arp -a |
+| 5 | SSH from ubuntu-wan using mfa via port forward on vrrp address | ssh ben@10.0.17.72 |
+| 6 | View arp table on ubuntu-lan to determing gateway | arp -a |
+| 7 | Test for gateway redundancy by bringing down vyos systems one at a time | disconnect vyos system via vsphere |
+| 8 | Repeat tests 1-4 while vyos1 is down | see 1-4 |
+| 9 | tracepath to champlain.edu to determine physical route | tracepath -m 3 champlain.edu |
