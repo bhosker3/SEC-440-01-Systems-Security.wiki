@@ -7,6 +7,7 @@ Network Adapter: SEC440-01-LAN | SEC440-01-WAN
 
 ### Set up Static Route
 * set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+
 ### Set up Interfaces
 * set interfaces ethernet eth0 address 10.0.17.12/24
 * set interfaces ethernet eth0 description "WAN" 
