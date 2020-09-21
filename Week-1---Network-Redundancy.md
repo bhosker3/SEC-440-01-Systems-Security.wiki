@@ -1,4 +1,4 @@
-[![alt text](https://youtu.be/fkYSG5nkhB0)](https://youtu.be/fkYSG5nkhB0)
+[![Project 1 - Network Redundancy](https://youtu.be/fkYSG5nkhB0)](https://youtu.be/fkYSG5nkhB0)
 
 
 # System Configurations
