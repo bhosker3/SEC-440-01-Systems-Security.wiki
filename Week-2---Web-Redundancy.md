@@ -1,4 +1,4 @@
-
+[Web Redundancy Demo](https://youtu.be/Cqics7iTYF4)
 
 ## HAProxy (01 & 02) Server Configuration (Ubuntu 18.04 Bionic Beaver)
 
