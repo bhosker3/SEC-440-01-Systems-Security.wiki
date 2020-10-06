@@ -1,3 +1,5 @@
+
+
 ## HAProxy (01 & 02) Server Configuration (Ubuntu 18.04 Bionic Beaver)
 
 * hostnamectl set-hostname ha01-ben
