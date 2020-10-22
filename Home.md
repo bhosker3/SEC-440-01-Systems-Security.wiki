@@ -3,4 +3,5 @@
 * [[Week 1 - Network Redundancy]]
 * [[Week 2 - Web Redundancy]]
 * [[Week 3 - Web Application & Database Redundancy]]
+* [[Week 6 - Federated Identity Project]]
 * [[Reflections]]
