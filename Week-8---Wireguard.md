@@ -51,5 +51,5 @@ wg showconf wg0 | tee /etc/wireguard/wg0.conf
 ### Install Remmina RDP Service
 * add-apt-repository ppa:remmina-ppa-team/remmina-next
 * apt-get update
-
+* _use remmina to connect to the IP address & port 3389 of the Windows Server
 
