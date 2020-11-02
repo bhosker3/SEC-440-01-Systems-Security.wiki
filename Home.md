@@ -5,4 +5,5 @@
 * [[Week 3 - Web Application & Database Redundancy]]
 * [[Week 6 - Federated Identity Project]]
 * [[Week 8 - Wireguard]]
+* [[Week 9 - Algo VPN]]
 * [[Reflections]]
