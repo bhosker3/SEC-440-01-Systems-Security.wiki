@@ -3,8 +3,6 @@ The Algo VPN lab follows up on the previous Wireguard lab from week 8. Here, we 
 
 ## Documentation
 ### Algo Ubuntu Server 20.04  
-Add Ubuntu instance to security group  
-* Allow 
 
 Set User/Root password
 * passwd _user_ 
@@ -106,12 +104,12 @@ Open Wireguard Application
 * Activate the tunnel  
 
 ### Algo Mobile IOS Client
-Using the Windows system, copy the IOS config **PNG** file from the Algo Ubuntu server
+* Using the Windows system, copy the IOS config **PNG** file from the Algo Ubuntu server
 * scp _user_@_your-ec2-public-ip:/etc/algo/configs/_your-ec2-public-ip_/wireguard/_client-name_.conf /_path_/_to_/_store_/_file_ 
-Open the PNG file to access the QR code
-Download the Wireguard app on your iPhone 
-Open Wireguard, select _Add a tunnel_, and select _Create from QR code_
-Scan the QR code found in the PNG file  
+* Open the PNG file to access the QR code
+* Download the Wireguard app on your iPhone 
+* Open Wireguard, select _Add a tunnel_, and select _Create from QR code_
+* Scan the QR code found in the PNG file  
 
 **ON ALGO UBUNTU SERVER, CHANGE SSHD_CONFIG SETTING BACK TO ORIGINAL**
 * nano sshd_config
