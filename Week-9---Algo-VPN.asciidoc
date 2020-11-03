@@ -2,7 +2,7 @@
 The Algo VPN lab follows up on the previous Wireguard lab from week 8. Here, we are installing the Algo VPN service on an AWS EC2 Ubuntu LTS 20.04 server with clients on Ubuntu, Windows, and IOS. This easy installation, deployed with the help of Ansible, will allow your clients to access the internet while remaining hidden behind the AWS EC2 Ubuntu LTS 20.04 public IP address. 
 
 ## Documentation
-### Algo Ubuntu Server 20.04
+### Algo Ubuntu Server 20.04  
 Add Ubuntu instance to security group
 * _Allow 
 
