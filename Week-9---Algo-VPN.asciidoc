@@ -3,8 +3,8 @@ The Algo VPN lab follows up on the previous Wireguard lab from week 8. Here, we 
 
 ## Documentation
 ### Algo Ubuntu Server 20.04  
-Add Ubuntu instance to security group
-* _Allow 
+Add Ubuntu instance to security group  
+* Allow 
 
 Set User/Root password
 * passwd _user_ 
