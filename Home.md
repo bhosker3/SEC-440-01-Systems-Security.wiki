@@ -6,4 +6,5 @@
 * [[Week 6 - Federated Identity Project]]
 * [[Week 8 - Wireguard]]
 * [[Week 9 - Algo VPN]]
+* [[Week 10 - Kerberos]]
 * [[Reflections]]
