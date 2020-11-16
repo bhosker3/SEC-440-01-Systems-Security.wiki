@@ -50,6 +50,7 @@ This week we look at connecting to our AD via LDAP; I established Certification 
 * Verify custom selections > "next"
 * Select "Finish"
 
+### Windows 10 Workstation
 #### Configure LDAP Admin Client
 * Download [LDAP Admin](http://ldapadmin.org/download/ldapadmin.html)
 * Run LDAPAdmin.exe 
