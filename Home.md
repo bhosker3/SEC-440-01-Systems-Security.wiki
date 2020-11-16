@@ -7,4 +7,5 @@
 * [[Week 8 - Wireguard]]
 * [[Week 9 - Algo VPN]]
 * [[Week 10 - Kerberos]]
+* [[Week 11 - LDAP]]
 * [[Reflections]]
