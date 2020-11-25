@@ -8,4 +8,5 @@
 * [[Week 9 - Algo VPN]]
 * [[Week 10 - Kerberos]]
 * [[Week 11 - LDAP]]
+* [[Week 12 - SELinux]]
 * [[Reflections]]
